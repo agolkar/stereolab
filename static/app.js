@@ -596,21 +596,25 @@ BEH.disparita = {
     this.msg = el('div', { class: 'msg' });
     $('#controls').append(
       el('div', { class: 'btns' }, seg([['bm', T('Block matching')], ['sgbm', 'SGBM'], ['gpu', T('SGM su GPU')]], p.algo, v => {
+        const prev = +this.rBlock.input.value;
         this.algo = v;
-        const send = { algo: v }, b = +this.rBlock.input.value;
-        if (v === 'bm' && b < 9) send.block = 15;        // il block matching ha bisogno di riquadri grandi
-        if (v === 'sgbm' && b > 11) send.block = 5;
-        if (send.block) this.rBlock.input.value = send.block;
-        sendParams(send); this.layout();
+        this.layout();                                   // prima i limiti del cursore per il nuovo algoritmo
+        let b = +this.rBlock.input.value;
+        if (v === 'bm' && prev < 9) b = 15;              // il block matching ha bisogno di riquadri grandi
+        if (v === 'sgbm' && prev > 11) b = 5;            // da una finestra da block matching si torna a quella tipica di SGBM
+        this.rBlock.input.value = b; this.rBlock.refresh();
+        sendParams(v === 'gpu' ? { algo: v } : { algo: v, block: b });      // la finestra parte sempre insieme all'algoritmo
       })),
       slider(T('Disparità massima'), { min: 32, max: 256, step: 16, value: p.num_disp, fmt: v => v + ' px', oninput: v => sendParams({ num_disp: v }) }),
       this.rBlock, this.rUniq, this.rConf, this.cSpeck, this.cHalf, this.msg);
     this.layout();
+    // il cursore mostra sempre il valore in uso: se quello del server e' fuori dai limiti, vale quello mostrato
+    if (p.algo !== 'gpu' && +this.rBlock.input.value !== p.block) sendParams({ block: +this.rBlock.input.value });
   },
   layout() {
     const gpu = this.algo === 'gpu';
     this.rBlock.hidden = gpu; this.cSpeck.hidden = gpu; this.cHalf.hidden = gpu; this.rConf.hidden = !gpu;
-    this.rBlock.input.max = this.algo === 'sgbm' ? 11 : 31;
+    this.rBlock.input.max = this.algo === 'sgbm' ? 15 : 31;
     this.rBlock.input.min = this.algo === 'bm' ? 5 : 3;
     this.rBlock.refresh();
   },

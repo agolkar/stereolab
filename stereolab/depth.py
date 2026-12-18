@@ -30,6 +30,8 @@ class Matcher:
             p["num_disp"] = int(min(256, max(16, round(float(kw["num_disp"]) / 16) * 16)))
         if "block" in kw:
             p["block"] = int(min(31, max(3, int(kw["block"]) | 1)))
+        lo, hi = {"bm": (5, 31), "sgbm": (3, 15)}.get(p["algo"], (3, 31))      # gli stessi limiti del cursore nella pagina
+        p["block"] = int(min(hi, max(lo, p["block"])))
         if "uniq" in kw:
             p["uniq"] = int(min(40, max(0, int(kw["uniq"]))))
         if "conf" in kw:
