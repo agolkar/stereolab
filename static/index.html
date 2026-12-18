@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereo Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside id="nav">
+  <div class="brand">
+    <div class="name">Stereo Lab</div>
+    <div class="sub" data-t>Camera stereo IMX219-83 su Jetson Orin Nano</div>
+  </div>
+  <ol id="chapters"></ol>
+  <div class="navfoot">
+    <div><span class="who"><span class="dot left"></span> <span data-t>camera sinistra</span></span> <span class="who"><span class="dot right"></span> <span data-t>camera destra</span></span></div>
+    <div id="langsel" class="seg"></div>
+  </div>
+</aside>
+<main>
+  <header id="top">
+    <div id="chips"></div>
+    <div id="calibbox">
+      <label for="calibsel" data-t>Calibrazione in uso</label>
+      <select id="calibsel"></select>
+      <button id="quickbtn" data-t data-t-title title="Allinea le due camere usando i dettagli della scena, senza scacchiera">Allineamento rapido</button>
+    </div>
+  </header>
+  <div id="notice" hidden></div>
+  <section id="views">
+    <figure class="view" id="va">
+      <figcaption><span class="dot"></span><span class="t"></span><span class="n"></span></figcaption>
+      <div class="stage"><img alt=""><canvas hidden></canvas><div class="html" hidden></div><svg class="ov" viewBox="0 0 820 616" preserveAspectRatio="none"></svg></div>
+      <div class="legend"></div>
+    </figure>
+    <figure class="view" id="vb">
+      <figcaption><span class="dot"></span><span class="t"></span><span class="n"></span></figcaption>
+      <div class="stage"><img alt=""><canvas hidden></canvas><div class="html" hidden></div><svg class="ov" viewBox="0 0 820 616" preserveAspectRatio="none"></svg></div>
+      <div class="legend"></div>
+    </figure>
+  </section>
+  <section id="demo" hidden></section>
+  <aside id="panel">
+    <div id="metrics"></div>
+    <div id="controls"></div>
+  </aside>
+  <article id="lesson"></article>
+</main>
+<script src="/static/i18n.js"></script>
+<script src="/static/lang-en.js"></script>
+<script>translatePage();</script>
+<script src="/static/cloud.js"></script>
+<script src="/static/chapters.js"></script>
+<script src="/static/chapters.en.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/extra.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# dati locali: calibrazioni, configurazione, letture, impostazioni / local data
+data/
+# reti neurali: si scaricano o si costruiscono sul posto / neural networks are downloaded or built locally
+models/
+*.engine
+*.onnx
+# file di servizio / runtime files
+stereo-lab.log
+.stereo-lab.pid
+__pycache__/
+*.pyc

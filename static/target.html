@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scacchiera di calibrazione</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; color: #222; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  svg { display: block; shape-rendering: crispEdges; }
+  p { margin: 0; max-width: 80ch; text-align: center; padding: 0 16px; }
+  @media print { p.screen { display: none; } }
+</style>
+</head>
+<body>
+<svg id="board"></svg>
+<p id="info"></p>
+<p class="screen" id="screen"></p>
+<script>
+  const q = new URLSearchParams(location.search);
+  // lingua: quella indicata nell'indirizzo, poi quella scelta in Stereo Lab, poi quella del browser
+  let lang = q.get('lang');
+  try { lang = lang || localStorage.getItem('stereolab.lang'); } catch (e) { /* memoria del browser non disponibile */ }
+  if (lang !== 'it' && lang !== 'en') lang = (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
+  const TXT = {
+    it: {
+      title: 'Scacchiera di calibrazione',
+      screen: 'A schermo: luminosità media, nessun riflesso, schermo intero (F11). Su carta: stampa al 100% e fissa il foglio su un supporto rigido e piano.',
+      info: (nx, ny, cols, rows) => `Scacchiera di ${nx} × ${ny} quadrati, cioè ${cols} × ${rows} angoli interni. ` +
+        'Misura con un righello il lato di un quadrato e inseriscilo in Stereo Lab, nel campo «Lato del quadrato».',
+    },
+    en: {
+      title: 'Calibration chessboard',
+      screen: 'On screen: medium brightness, no reflections, full screen (F11). On paper: print at 100% and fix the sheet to a rigid, flat support.',
+      info: (nx, ny, cols, rows) => `Chessboard of ${nx} × ${ny} squares, that is ${cols} × ${rows} inner corners. ` +
+        'Measure the side of one square with a ruler and enter it in Stereo Lab, in the “Square side” field.',
+    },
+  }[lang];
+  document.documentElement.lang = lang; document.title = TXT.title;
+  document.getElementById('screen').textContent = TXT.screen;
+  const cols = Math.min(20, Math.max(3, parseInt(q.get('cols') || '9', 10)));
+  const rows = Math.min(20, Math.max(3, parseInt(q.get('rows') || '6', 10)));
+  const nx = cols + 1, ny = rows + 1, NS = 'http://www.w3.org/2000/svg';
+  function draw() {
+    const side = Math.max(8, Math.floor(Math.min((innerWidth - 40) / (nx + 2), (innerHeight - 110) / (ny + 2))));
+    const svg = document.getElementById('board');
+    svg.setAttribute('width', side * (nx + 2)); svg.setAttribute('height', side * (ny + 2));
+    svg.replaceChildren();
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+      if ((x + y) % 2) continue;
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', side * (x + 1)); r.setAttribute('y', side * (y + 1));
+      r.setAttribute('width', side); r.setAttribute('height', side); r.setAttribute('fill', '#000');
+      svg.append(r);
+    }
+    document.getElementById('info').textContent = TXT.info(nx, ny, cols, rows);
+  }
+  draw(); addEventListener('resize', draw);
+</script>
+</body>
+</html>
